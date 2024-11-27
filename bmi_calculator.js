@@ -1,7 +1,7 @@
 // Boy ve kilo kontrolü yaparak doğru değerlerin girilmesini sağlıyoruz
 let weight;
 while (true) {
-    weight = parseFloat(prompt("Enter your weight in kg: "));
+    weight = parseFloat(prompt("Enter your weight in kg example 86: "));
     if (weight < 10 || weight > 300) {
         alert("Invalid weight! Please enter a weight between 10 kg and 300 kg.");
         continue;  // Kilo hatalıysa yeniden girmesini sağla
@@ -12,7 +12,7 @@ while (true) {
 
 let height;
 while (true) {
-    height = parseFloat(prompt("Enter your height in meters: "));
+    height = parseFloat(prompt("Enter your height in meters example 1.74: "));
     if (height < 0.65 || height > 3) {
         alert("Invalid height! Please enter a height between 0.65 meters and 3 meters.");
         continue;  // Boy hatalıysa yeniden girmesini sağla
@@ -62,3 +62,4 @@ if (support === "yes") {
 } else {
     alert("\nThank you! Stay healthy!");
 }
+
