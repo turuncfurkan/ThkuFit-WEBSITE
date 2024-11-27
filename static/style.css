@@ -64,3 +64,23 @@ html {
     padding: 2rem;
     border-bottom: 1px solid grey;
 }
+
+/*Home */
+#home {
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    border-bottom: 1px solid grey;    
+}
+
+#home img {
+    max-width: 25%;
+    height: auto;
+    border-radius: 100%; 
+}
+
+#home .name{
+    text-align: center;
+}
