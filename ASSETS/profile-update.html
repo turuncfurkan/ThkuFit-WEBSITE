@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Bilgilerinizi Güncelleyin</title>
+    
+    <style>
+        /* Genel stil ayarları */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8ff;
+            color: #333;
+        }
+
+        header {
+            background-color: #3c64b5;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        /* Profil güncelleme formu */
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+        }
+
+        .profile-form {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 80%;
+            max-width: 600px;
+        }
+
+        .profile-form h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .profile-form label {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .profile-form input {
+            padding: 10px;
+            width: 100%;
+            font-size: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .profile-form button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background-color: #3c64b5;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .profile-form button:hover {
+            background-color: #3c64b5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #3c64b5;
+            color: white;
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- Başlık kısmı -->
+    <header>
+        <h1>Profil Bilgilerinizi Güncelleyin</h1>
+    </header>
+
+    <!-- Profil Güncelleme Formu -->
+    <div class="profile-container">
+
+        <div class="profile-form">
+            <h2>Hesap Bilgilerinizi Güncelleyin</h2>
+            <form action="/update_profile" method="POST">
+                <label for="first_name">Adınız:</label>
+                <input type="text" id="first_name" name="first_name" placeholder="Adınızı girin" required>
+
+                <label for="last_name">Soyadınız:</label>
+                <input type="text" id="last_name" name="last_name" placeholder="Soyadınızı girin" required>
+
+                <label for="email">E-posta Adresiniz:</label>
+                <input type="email" id="email" name="email" placeholder="E-posta adresinizi girin" required>
+
+                <label for="password">Yeni Şifre:</label>
+                <input type="password" id="password" name="password" placeholder="Yeni şifrenizi girin">
+
+                <label for="confirm_password">Şifreyi Onaylayın:</label>
+                <input type="password" id="confirm_password" name="confirm_password" placeholder="Şifrenizi onaylayın">
+
+                <button type="submit">Bilgileri Güncelle</button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- Alt bilgi kısmı -->
+    <footer>
+        <p>&copy; 2025 Fitness Sayfası | Tüm haklar saklıdır</p>
+    </footer>
+
+</body>
+</html>
