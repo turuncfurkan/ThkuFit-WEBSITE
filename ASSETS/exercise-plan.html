@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egzersiz Planı</title>
+    
+    <style>
+        /* Genel stil ayarları */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8ff;
+            color: #333;
+        }
+
+        header {
+            background-color: #3c64b5;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        /* Egzersiz planı için ana içerik */
+        .exercise-plan-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 70vh;
+            margin-top: 20px;
+        }
+
+        .exercise-plan {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            max-width: 600px;
+        }
+
+        .exercise-plan h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .exercise-plan ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .exercise-plan li {
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background-color: #3c64b5;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #3c64b5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #3c64b5;
+            color: white;
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- Başlık kısmı -->
+    <header>
+        <h1>Egzersiz Planınızı Görüntüleyin</h1>
+    </header>
+
+    <!-- Egzersiz Planı İçeriği -->
+    <div class="exercise-plan-container">
+        <div class="exercise-plan">
+            <h2>Bugün İçin Egzersiz Planı</h2>
+            <ul>
+                <li><strong>Isınma:</strong> 5 dakika koşu</li>
+                <li><strong>Gövde Egzersizi:</strong> 3 set şınav (10 tekrar)</li>
+                <li><strong>Bacak Egzersizi:</strong> 3 set squat (15 tekrar)</li>
+                <li><strong>Kardiyo:</strong> 15 dakika bisiklet</li>
+                <li><strong>Soğuma:</strong> 5 dakika esneme</li>
+            </ul>
+            <button onclick="window.location.href='/start_workout'">Egzersize Başla</button>
+        </div>
+    </div>
+
+    <!-- Alt bilgi kısmı -->
+    <footer>
+        <p>&copy; 2025 Fitness Sayfası | Tüm haklar saklıdır</p>
+    </footer>
+
+</body>
+</html>

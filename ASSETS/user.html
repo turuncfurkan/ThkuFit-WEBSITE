@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoş Geldiniz - Fitness Sayfası</title>
+    
+    <style>
+        /* Genel stil ayarları */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8ff;
+            color: #333;
+        }
+
+        header {
+            background-color: #3c64b5;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        /* Ana içerik alanı */
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+            margin-top: 20px;
+        }
+
+        .message-box {
+            background-color: #ffffff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 70%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .message-box h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .message-box p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background-color: #3c64b5;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #3c64b5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #3c64b5;
+            color: white;
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- Başlık kısmı -->
+    <header>
+        <h1>Fitness Sayfasına Hoş Geldiniz, {{ username }}!</h1>
+    </header>
+
+    <!-- Ana içerik kısmı -->
+    <div class="main-container">
+
+        <div class="message-box">
+            <h2>Hedeflerinize Ulaşın!</h2>
+            <p>Şimdi adım adım sağlıklı yaşam yolculuğunuza başlamak için hazırsınız.</p>
+            <p>Hedeflerinizi belirlemek ve günlük egzersizlerinizi takip etmek için şu adımları takip edin.</p>
+        </div>
+
+        <div class="button-container">
+            <button onclick="window.location.href='/profile_edit'">Profil Bilgilerinizi Güncelleyin</button>
+            <button onclick="window.location.href='/goals'">Günlük Hedeflerinizi Belirleyin</button>
+            <button onclick="window.location.href='/workout_plan'">Egzersiz Planınızı Görüntüleyin</button>
+        </div>
+
+    </div>
+
+    <!-- Alt bilgi kısmı -->
+    <footer>
+        <p>&copy; 2025 Fitness Sayfası | Tüm haklar saklıdır</p>
+    </footer>
+
+    <!-- JS dosyaları -->
+    <script>
+        // Kullanıcıyla etkileşim için JavaScript
+        console.log("Fitness sayfasına hoş geldiniz!");
+    </script>
+</body>
+</html>
