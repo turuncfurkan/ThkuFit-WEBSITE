@@ -24,6 +24,76 @@ https://templatemo.com/tm-548-training-studio
 
     <link rel="stylesheet" href="css/templatemo-training-studio.css">
 
+    <style>
+        .bmi-calculator-wrapper input:focus {
+            border-color: #ed563b !important;
+            box-shadow: 0 0 0 0.25rem rgba(237, 86, 59, 0.2) !important;
+            outline: none;
+        }
+
+        .bmi-calculator-wrapper input {
+            transition: all 0.3s ease;
+        }
+
+        .bmi-calculator-wrapper input:hover {
+            border-color: #ddd !important;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #bmi-result .result-box {
+            transition: all 0.3s ease;
+        }
+
+        #bmi-result .result-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .advice-box {
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .advice-box:hover {
+            border-left-width: 8px;
+            transform: translateX(5px);
+        }
+
+        #calculate-bmi {
+            transition: all .3s;
+        }
+
+        #calculate-bmi:hover {
+            background-color: #f9735b !important;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(237, 86, 59, 0.3);
+        }
+    </style>
+
+    <!-- Add these new scripts before your existing scripts -->
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
+    <!-- Core jQuery (load from CDN with fallback) -->
+    <script src="https://code.jquery.com/jquery-2.1.0.min.js"></script>
+    <script>window.jQuery || document.write('<script src="js/jquery-2.1.0.min.js"><\/script>')</script>
+    
+    <!-- jQuery UI (specific version) -->
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    
+    <!-- Your custom script -->
+    <script src="js/custom.js"></script>
+
     </head>
     
     <body>
@@ -49,17 +119,19 @@ https://templatemo.com/tm-548-training-studio
                 <div class="col-12">
                     <nav class="main-nav">
                         <!-- ***** Logo Start ***** -->
-                        <a href="index.html" class="logo">THKU<em> FIT</em></a>
+                        <a href="/" class="logo">THKU<em> FIT</em></a>
                         <!-- ***** Logo End ***** -->
                         <!-- ***** Menu Start ***** -->
                         <ul class="nav">
                             <li class="scroll-to-section"><a href="#top" class="active">Home</a></li>   
                             <li class="scroll-to-section"><a href="#our-classes">Classes</a></li>
-                            <li class="scroll-to-section"><a href="#bmi-calculator" class="active">BMI CALCULATOR</a></li>
+                            <li class="scroll-to-section"><a href="#bmi-calculator">BMI CALCULATOR</a></li>
                             <li class="scroll-to-section"><a href="#features">About</a></li>
                             <li class="scroll-to-section"><a href="#schedule">Schedules</a></li>                            
                             <li class="scroll-to-section"><a href="#contact-us">Contact</a></li> 
-                            <li class="main-button"><a href="sign-up.html">Sign Up</a></li>
+                            <li class="main-button" id="auth-button">
+                                <a href="login" id="auth-link">Sign In</a>
+                            </li>
                         </ul>        
                         <a class='menu-trigger'>
                             <span>Menu</span>
@@ -84,7 +156,7 @@ https://templatemo.com/tm-548-training-studio
                 <h6>work harder, get stronger</h6>
                 <h2>WELCOME TO THK<em>gym</em></h2>
                 <div class="main-button scroll-to-section">
-                    <a href="sign-up.html">Become a member</a>
+                    <a href="sign-up">Become a member</a>
                 </div>
             </div>
         </div>
@@ -152,48 +224,56 @@ https://templatemo.com/tm-548-training-studio
     </section>
 
     <!-- ****** BMI CALCULATOR-->
-    <section class="section" id="bmi-calculator" style="background-color: #f5f5f5;">
+    <section class="section" id="bmi-calculator" style="background-color: #f2f2f2; padding: 0px;">
         <div class="container">
             <div class="row">
                 <div class="col-lg-6 offset-lg-3">
                     <div class="section-heading">
-                        <h2>BMI <em>Calculator</em></h2>
+                        <h2>BMI <em>CALCULATOR</em></h2>
                         <img src="images/line-dec.png" alt="">
-                        <p>Calculate your Body Mass Index (BMI) to better understand your health status. Enter your height and weight below to get started.</p>
+                        <p style="margin-bottom: 30px;">Calculate your Body Mass Index (BMI) to better understand your health status.</p>
                     </div>
                 </div>
             </div>
             <div class="row">
-                <div class="col-lg-6 offset-lg-3">
-                    <form id="bmi-form">
-                        <div class="form-group">
-                            <label for="height">Height (cm):</label>
-                            <input type="number" id="height" name="height" class="form-control" placeholder="Enter your height in cm" required>
+                <div class="col-lg-8 offset-lg-2">
+                    <div class="bmi-calculator-wrapper" style="background: white; padding: 40px 50px; border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.08);">
+                        <form id="bmi-form">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label for="height" style="font-weight: 600; color: #232d39; margin-bottom: 12px; font-size: 15px;">Height (cm):</label>
+                                        <input type="number" id="height" name="height" class="form-control" placeholder="Enter your height in cm" required style="padding: 15px; border: 2px solid #eee; border-radius: 12px; font-size: 16px;">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-4">
+                                        <label for="weight" style="font-weight: 600; color: #232d39; margin-bottom: 12px; font-size: 15px;">Weight (kg):</label>
+                                        <input type="number" id="weight" name="weight" class="form-control" placeholder="Enter your weight in kg" required style="padding: 15px; border: 2px solid #eee; border-radius: 12px; font-size: 16px;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group text-center" style="margin-top: 20px;">
+                                <button type="button" id="calculate-bmi" style="display: inline-block; font-size: 15px; padding: 12px 20px; background-color: #ed563b; color: #fff; text-align: center; font-weight: 400; text-transform: uppercase; transition: all .3s; border: none; border-radius: 5px; width: auto; min-width: 200px;">Calculate BMI</button>
+                            </div>
+                        </form>
+                        
+                        <div id="bmi-result" class="text-center mt-5" style="display: none;">
+                            <div class="result-box" style="background: #f8f9fa; padding: 30px; border-radius: 15px; margin-top: 30px;">
+                                <h4 style="color: #ed563b; font-size: 24px; margin-bottom: 20px;">Your BMI: <span id="bmi-value" style="font-weight: bold;">--</span></h4>
+                                <p id="bmi-category" style="font-size: 20px; color: #232d39; margin: 20px 0; font-weight: 500;">Please fill out the form and click "Calculate BMI" to see your result.</p>
+                                <div class="advice-box" style="background: #fff; padding: 25px; border-left: 5px solid #ed563b; margin-top: 25px; text-align: left;">
+                                    <p id="diet-advice" style="color: #666; line-height: 1.8; font-size: 16px;">Dietary advice will appear here.</p>
+                                </div>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label for="weight">Weight (kg):</label>
-                            <input type="number" id="weight" name="weight" class="form-control" placeholder="Enter your weight in kg" required>
-                        </div>
-                        <div class="form-group text-center">
-                            <button type="button" id="calculate-bmi" class="main-button">Calculate BMI</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-6 offset-lg-3">
-                    <div id="bmi-result" class="text-center">
-                        <h4>Your BMI: <span id="bmi-value">--</span></h4>
-                        <p id="bmi-category">Please fill out the form and click "Calculate BMI" to see your result.</p>
-                        <p id="diet-advice">Dietary advice will appear here.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    
+
     <script>
-        // Function to calculate BMI and give advice
         document.getElementById('calculate-bmi').addEventListener('click', function() {
             let height = parseFloat(document.getElementById('height').value) / 100; // Convert cm to meters
             let weight = parseFloat(document.getElementById('weight').value);
@@ -230,8 +310,32 @@ https://templatemo.com/tm-548-training-studio
             document.getElementById('bmi-value').textContent = bmi.toFixed(2);
             document.getElementById('bmi-category').textContent = "You are " + category;
             document.getElementById('diet-advice').textContent = "Dietary Advice: " + advice;
+            
+            // Show the results div when calculation is performed
+            document.getElementById('bmi-result').style.display = 'block';
+            
+            // Add animation class to the result
+            document.querySelector('.result-box').classList.add('fade-in');
         });
     </script>
+
+    <!-- ***** Call to Action Start ***** -->
+    <section class="section" id="call-to-action">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 offset-lg-1">
+                    <div class="cta-content">
+                        <h2>Don’t <em>think</em>, begin <em>today</em>!</h2>
+                        <p>Ut consectetur, metus sit amet aliquet placerat, enim est ultricies ligula, sit amet dapibus odio augue eget libero. Morbi tempus mauris a nisi luctus imperdiet.</p>
+                        <div class="main-button scroll-to-section">
+                            <a href="sign-up">Become a member</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ***** Call to Action End ***** -->
     
     
     
@@ -321,23 +425,7 @@ https://templatemo.com/tm-548-training-studio
     <!-- ***** Features Item End ***** -->
      
 
-    <!-- ***** Call to Action Start ***** -->
-    <section class="section" id="call-to-action">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-10 offset-lg-1">
-                    <div class="cta-content">
-                        <h2>Don’t <em>think</em>, begin <em>today</em>!</h2>
-                        <p>Ut consectetur, metus sit amet aliquet placerat, enim est ultricies ligula, sit amet dapibus odio augue eget libero. Morbi tempus mauris a nisi luctus imperdiet.</p>
-                        <div class="main-button scroll-to-section">
-                            <a href="sign-up.html">Become a member</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- ***** Call to Action End ***** -->
+    
 
     <!-- ***** Our Classes Start ***** -->
     
@@ -555,23 +643,29 @@ https://templatemo.com/tm-548-training-studio
         </div>
     </footer>
 
-    <!-- jQuery -->
-    <script src="js/jquery-2.1.0.min.js"></script>
+    <!-- Add this script right before the closing </body> tag -->
+    <script>
+        // Initialize ScrollReveal
+        window.sr = ScrollReveal();
 
-    <!-- Bootstrap -->
-    <script src="js/popper.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-
-    <!-- Plugins -->
-    <script src="js/scrollreveal.min.js"></script>
-    <script src="js/waypoints.min.js"></script>
-    <script src="js/jquery.counterup.min.js"></script>
-    <script src="js/imgfix.min.js"></script> 
-    <script src="js/mixitup.js"></script> 
-    <script src="js/accordions.js"></script>
-    
-    <!-- Global Init -->
-    <script src="js/custom.js"></script>
-
-  </body>
+        // Add this right after your existing scripts
+        $(document).ready(function() {
+            // Initialize tabs
+            $("#tabs").tabs();
+            
+            // Initialize ScrollReveal animations
+            sr.reveal('.feature-item', {
+                duration: 1000,
+                origin: 'bottom',
+                distance: '20px',
+                delay: 200,
+                interval: 100
+            });
+            
+            // Hide preloader when page is fully loaded
+            const preloader = document.getElementById('js-preloader');
+            preloader.style.display = 'none';
+        });
+    </script>
+</body>
 </html>

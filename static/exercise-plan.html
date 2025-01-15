@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egzersiz Planı</title>
+    
+    <style>
+        /* Genel stil ayarları */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8ff;
+            color: #333;
+        }
+
+        header {
+            background-color: #3c64b5;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        /* Egzersiz planı için ana içerik */
+        .exercise-plan-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 70vh;
+            margin-top: 20px;
+        }
+
+        .exercise-plan {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            max-width: 600px;
+        }
+
+        .exercise-plan h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .exercise-plan ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .exercise-plan li {
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background-color: #3c64b5;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #3c64b5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #3c64b5;
+            color: white;
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3c64b5;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading .exercise-plan ul {
+            display: none;
+        }
+
+        .loading .loading-spinner {
+            display: block;
+        }
+    </style>
+
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/authMiddleware.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            requireAuth();
+            fetchExercisePlan();
+        });
+
+        async function fetchExercisePlan() {
+            const exercisePlanDiv = document.querySelector('.exercise-plan');
+            exercisePlanDiv.classList.add('loading');
+            
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch('/api/exercise-plan', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                const data = await response.json();
+                
+                if (response.ok) {
+                    displayExercisePlan(data.exercise_plan);
+                } else {
+                    console.error('Failed to fetch exercise plan:', data.message);
+                }
+            } catch (error) {
+                console.error('Error fetching exercise plan:', error);
+            } finally {
+                exercisePlanDiv.classList.remove('loading');
+            }
+        }
+
+        function displayExercisePlan(plan) {
+            const exerciseList = document.querySelector('.exercise-plan ul');
+            exerciseList.innerHTML = `
+                <li><strong>Isınma:</strong> ${plan.warmup.description} (${plan.warmup.duration})</li>
+                <li><strong>Gövde Egzersizi:</strong> ${plan.main_exercises.filter(e => e.type === 'upper').map(exercise => `
+                    ${exercise.name}: ${exercise.sets} set ${exercise.reps} tekrar - ${exercise.description}
+                `).join('<br>')}</li>
+                <li><strong>Bacak Egzersizi:</strong> ${plan.main_exercises.filter(e => e.type === 'lower').map(exercise => `
+                    ${exercise.name}: ${exercise.sets} set ${exercise.reps} tekrar - ${exercise.description}
+                `).join('<br>')}</li>
+                <li><strong>Kardiyo:</strong> ${plan.cardio.description} (${plan.cardio.duration})</li>
+                <li><strong>Soğuma:</strong> ${plan.cooldown.description} (${plan.cooldown.duration})</li>
+            `;
+        }
+
+        async function refreshExercisePlan() {
+            const exercisePlanDiv = document.querySelector('.exercise-plan');
+            exercisePlanDiv.classList.add('loading');
+            
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch('/api/exercise-plan?refresh=' + Date.now(), {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                const data = await response.json();
+                
+                if (response.ok) {
+                    displayExercisePlan(data.exercise_plan);
+                } else {
+                    console.error('Failed to fetch exercise plan:', data.message);
+                }
+            } catch (error) {
+                console.error('Error fetching exercise plan:', error);
+            } finally {
+                exercisePlanDiv.classList.remove('loading');
+            }
+        }
+    </script>
+
+</head>
+<body>
+
+    <!-- Başlık kısmı -->
+    <header>
+        <h1>Egzersiz Planınızı Görüntüleyin</h1>
+    </header>
+
+    <!-- Egzersiz Planı İçeriği -->
+    <div class="exercise-plan-container">
+        <div class="exercise-plan">
+            <h2>Bugün İçin Egzersiz Planı</h2>
+            <div class="loading-spinner"></div>
+            <ul>
+                <li><strong>Isınma:</strong></li>
+                <li><strong>Gövde Egzersizi:</strong></li>
+                <li><strong>Bacak Egzersizi:</strong></li>
+                <li><strong>Kardiyo:</strong></li>
+                <li><strong>Soğuma:</strong></li>
+            </ul>
+            <button onclick="refreshExercisePlan()">Egzersizleri Yenile</button>
+        </div>
+    </div>
+
+    <!-- Alt bilgi kısmı -->
+    <footer>
+        <p>&copy; 2025 Fitness Sayfası | Tüm haklar saklıdır</p>
+    </footer>
+
+</body>
+</html>

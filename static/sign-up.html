@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>Sign Up - THKU FIT</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="css/font-awesome.css">
+    <link rel="stylesheet" href="css/templatemo-training-studio.css">
+
+    <!-- Optional Preloader CSS -->
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+
+        .main-banner {
+            background-image: url('images/background-image.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .video-overlay {
+            background-color: rgba(0, 0, 0, 0.5); /* Dark overlay for readability */
+            padding: 50px;
+            color: white;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .signup-section {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%); /* Center the form vertically and horizontally */
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box; /* Ensure padding doesn't affect width */
+        }
+
+        .signup-section h2 {
+            text-align: center;
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .signup-section h2 i {
+            margin-right: 10px;
+            font-size: 30px;
+            color: #FF5722;
+        }
+
+        .signup-section .form-group input,
+        .signup-section .form-group select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .signup-section .form-group button {
+            background-color: #FF5722;
+            color: white;
+            padding: 15px;
+            border: none;
+            width: 100%;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .signup-section .form-group button:hover {
+            background-color: #e64a19;
+        }
+
+        .signup-section .text-center {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ***** Preloader Start ***** -->
+    <div id="js-preloader" class="js-preloader">
+        <div class="preloader-inner">
+            <span class="dot"></span>
+            <div class="dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+    <!-- ***** Preloader End ***** -->
+
+    <!-- ***** Main Banner Area Start ***** -->
+    <div class="main-banner" id="top">
+        <div class="video-overlay header-text"></div>
+    </div>
+    <!-- ***** Main Banner Area End ***** -->
+
+    <!-- ***** Sign Up Section Start ***** -->
+    <section class="section signup-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-heading">
+                        <h2><i class="fas fa-user-plus"></i> Sign Up</h2>
+                    </div>
+                    <form action="#" method="post" id="sign-up-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter Your Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="Enter Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" placeholder="Enter Your Password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm-password">Confirm Password</label>
+                            <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm Your Password" required>
+                        </div>
+
+                        <!-- Simplify the options section -->
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="main-button">Sign Up</button>
+                        </div>
+                    </form>
+                    <div class="text-center">
+                        <p>Already have an account? <a href="login">Login</a></p>
+                        <p><a href="/">Main Page</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ***** Sign Up Section End ***** -->
+
+    <!-- ***** Footer Start ***** -->
+    
+    <!-- ***** Footer End ***** -->
+
+    <!-- Optional JavaScript -->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/templatemo-training-studio.js"></script>
+
+    <!-- Remove preloader after window load -->
+    <script>
+        window.onload = function() {
+            document.getElementById('js-preloader').style.display = 'none'; // Hide the preloader
+
+            // Add form submission handler
+            document.getElementById('sign-up-form').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirm-password').value;
+                
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match!');
+                    return;
+                }
+                
+                const userData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    password: password,
+                    gender: document.getElementById('gender').value
+                };
+                
+                try {
+                    const success = await AuthService.register(userData);
+                    if (success) {
+                        alert('Registration successful! Please login.');
+                        window.location.href = '/login';
+                    }
+                } catch (error) {
+                    alert(error.message || 'Registration failed. Please try again.');
+                    console.error('Registration error:', error);
+                }
+            });
+        }
+    </script>
+
+    <!-- Auth scripts for registration -->
+    <script src="js/auth.js"></script>
+    <script src="js/sign-up.js"></script>
+
+    <script>
+        // Check if user is already authenticated
+        document.addEventListener('DOMContentLoaded', function() {
+            if (AuthService.checkAuth()) {  // Assuming isAuthenticated() is defined in auth.js
+                window.location.href = '/user';  // Redirect to dashboard or home page
+            }
+        });
+    </script>
+</body>
+
+</html>

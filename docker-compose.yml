@@ -1,0 +1,42 @@
+version: '3'
+services:
+  web:
+    build: .
+    ports:
+      - "8008:8008"
+    env_file:
+      - .env
+    depends_on:
+      - mongodb
+    networks:
+      - app-network
+
+  mongodb:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - app-network
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=thku
+      - MONGO_INITDB_ROOT_PASSWORD=thku
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+    networks:
+      - app-network
+
+volumes:
+  mongodb_data:
+  ollama_data:
+
+networks:
+  app-network:
+    driver: bridge 

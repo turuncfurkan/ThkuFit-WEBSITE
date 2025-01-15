@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Bilgilerinizi Güncelleyin</title>
+    
+    <style>
+        /* Genel stil ayarları */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8ff;
+            color: #333;
+        }
+
+        header {
+            background-color: #3c64b5;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        /* Profil güncelleme formu */
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+        }
+
+        .profile-form {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 80%;
+            max-width: 600px;
+        }
+
+        .profile-form h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .profile-form label {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .profile-form input {
+            padding: 10px;
+            width: 100%;
+            font-size: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .profile-form button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background-color: #3c64b5;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .profile-form button:hover {
+            background-color: #3c64b5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #3c64b5;
+            color: white;
+        }
+    </style>
+
+<script src="/static/js/auth.js"></script>
+    <script src="/static/js/authMiddleware.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            requireAuth();
+        });
+    </script>
+
+</head>
+<body>
+
+    <!-- Başlık kısmı -->
+    <header>
+        <h1>Profil Bilgilerinizi Güncelleyin</h1>
+    </header>
+
+    <!-- Profil Güncelleme Formu -->
+    <div class="profile-container">
+
+        <div class="profile-form">
+            <h2>Update Your Account Information</h2>
+            <form id="profile-update-form">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name">
+
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email">
+
+                <label for="password">New Password:</label>
+                <input type="password" id="password" name="password" placeholder="Enter new password">
+
+                <label for="confirm_password">Confirm Password:</label>
+                <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm new password">
+
+                <button type="submit">Update Profile</button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- Alt bilgi kısmı -->
+    <footer>
+        <p>&copy; 2025 Fitness Sayfası | Tüm haklar saklıdır</p>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Check authentication
+        if (!AuthService.checkAuth()) {
+            window.location.href = '/login';
+            return;
+        }
+
+        // Pre-fill form with current user data
+        const user = AuthService.user;
+        if (user) {
+            document.getElementById('name').value = user.name || '';
+            document.getElementById('email').value = user.email || '';
+        }
+
+        // Handle form submission
+        document.getElementById('profile-update-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm_password').value;
+
+            if (password && password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+
+            const updateData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value
+            };
+
+            if (password) {
+                updateData.password = password;
+            }
+
+            try {
+                const response = await fetch('/api/profile/update', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${AuthService.token}`
+                    },
+                    body: JSON.stringify(updateData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Update local storage with new user data
+                    AuthService.user = data.user;
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    
+                    alert('Profile updated successfully!');
+                    window.location.href = '/user';
+                } else {
+                    alert(data.message || 'Failed to update profile');
+                }
+            } catch (error) {
+                console.error('Update error:', error);
+                alert('Failed to update profile. Please try again.');
+            }
+        });
+    });
+    </script>
+
+</body>
+</html>
