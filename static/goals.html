@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Günlük Hedefler</title>
+    <title>Daily Goals</title>
     
     <style>
-        /* Genel stil ayarları */
+        /* General styling */
         body {
             font-family: Arial, sans-serif;
             margin: 0;
@@ -26,7 +26,7 @@
             font-size: 2.5rem;
         }
 
-        /* Ana içerik alanı */
+        /* Main content area */
         .goal-container {
             display: flex;
             flex-direction: column;
@@ -122,6 +122,14 @@
             text-align: right;
             margin-top: 20px;
         }
+
+        /* Add home button styling */
+        .home-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+        }
     </style>
 
 <script src="/static/js/auth.js"></script>
@@ -189,14 +197,14 @@
                 });
 
                 if (response.ok) {
-                    alert('Hedefler başarıyla kaydedildi!');
+                    alert('Goals have been saved successfully!');
                     await loadCurrentGoals();
                 } else {
-                    alert('Hedefler kaydedilirken bir hata oluştu.');
+                    alert('An error occurred while saving the goals.');
                 }
             } catch (error) {
                 console.error('Error saving goals:', error);
-                alert('Hedefler kaydedilirken bir hata oluştu.');
+                alert('An error occurred while saving the goals.');
             }
         }
     </script>
@@ -204,58 +212,59 @@
 </head>
 <body>
 
-    <!-- Başlık kısmı -->
+    <!-- Header section -->
     <header>
-        <h1>Günlük Hedeflerinizi Belirleyin</h1>
+        <button class="home-button" onclick="window.location.href='/user'">Home</button>
+        <h1>Set Your Daily Goals</h1>
     </header>
 
-    <!-- Hedef belirleme formu -->
+    <!-- Goal setting form -->
     <div class="goal-container">
         <!-- Add current goals display section -->
         <div class="current-goals">
-            <h2>Mevcut Hedefleriniz</h2>
+            <h2>Your Current Goals</h2>
             <div id="goals-display">
                 <div class="goal-item">
-                    <span class="goal-label">Günlük Egzersiz Süresi:</span>
+                    <span class="goal-label">Daily Exercise Time:</span>
                     <span id="display-workout-time">-</span>
-                    <span class="unit">dakika</span>
+                    <span class="unit">minutes</span>
                 </div>
                 <div class="goal-item">
-                    <span class="goal-label">Günlük Kalori Yakma Hedefi:</span>
+                    <span class="goal-label">Daily Calorie Burn Goal:</span>
                     <span id="display-calories">-</span>
-                    <span class="unit">kalori</span>
+                    <span class="unit">calories</span>
                 </div>
                 <div class="goal-item">
-                    <span class="goal-label">Günlük Su Tüketimi:</span>
+                    <span class="goal-label">Daily Water Intake:</span>
                     <span id="display-water">-</span>
-                    <span class="unit">litre</span>
+                    <span class="unit">liters</span>
                 </div>
-                <p class="last-updated">Son Güncelleme: <span id="last-updated">-</span></p>
+                <p class="last-updated">Last Update: <span id="last-updated">-</span></p>
             </div>
         </div>
 
         <!-- Existing form -->
         <div class="goal-form">
-            <h2>Sağlıklı yaşam için hedeflerinizi belirleyin</h2>
+            <h2>Set Your Health Goals</h2>
             <form onsubmit="submitGoals(event)">
-                <label for="workout_time">Günlük Egzersiz Süresi (dakika):</label>
+                <label for="workout_time">Daily Exercise Time (minutes):</label>
                 <input type="number" id="workout_time" name="workout_time" min="10" required>
 
-                <label for="calories_burned">Günlük Kalori Yakma Hedefi:</label>
+                <label for="calories_burned">Daily Calorie Burn Goal:</label>
                 <input type="number" id="calories_burned" name="calories_burned" min="100" required>
 
-                <label for="water_intake">Günlük Su Tüketimi (litre):</label>
+                <label for="water_intake">Daily Water Intake (liters):</label>
                 <input type="number" id="water_intake" name="water_intake" step="0.1" min="1" required>
 
-                <button type="submit">Hedefleri Kaydet</button>
+                <button type="submit">Save Goals</button>
             </form>
         </div>
 
     </div>
 
-    <!-- Alt bilgi kısmı -->
+    <!-- Footer section -->
     <footer>
-        <p>&copy; 2025 Fitness Sayfası | Tüm haklar saklıdır</p>
+        <p>&copy; 2025 Fitness Page | All rights reserved</p>
     </footer>
 
 </body>

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Egzersiz Planı</title>
+    <title>Exercise Plan</title>
     
     <style>
-        /* Genel stil ayarları */
+        /* General styling settings */
         body {
             font-family: Arial, sans-serif;
             margin: 0;
@@ -20,13 +20,14 @@
             color: white;
             padding: 20px;
             text-align: center;
+            position: relative;
         }
 
         h1 {
             font-size: 2.5rem;
         }
 
-        /* Egzersiz planı için ana içerik */
+        /* Main content for the exercise plan */
         .exercise-plan-container {
             display: flex;
             flex-direction: column;
@@ -110,6 +111,14 @@
         .loading .loading-spinner {
             display: block;
         }
+
+        /* Add home button styling */
+        .home-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+        }
     </style>
 
     <script src="/static/js/auth.js"></script>
@@ -148,15 +157,15 @@
         function displayExercisePlan(plan) {
             const exerciseList = document.querySelector('.exercise-plan ul');
             exerciseList.innerHTML = `
-                <li><strong>Isınma:</strong> ${plan.warmup.description} (${plan.warmup.duration})</li>
-                <li><strong>Gövde Egzersizi:</strong> ${plan.main_exercises.filter(e => e.type === 'upper').map(exercise => `
-                    ${exercise.name}: ${exercise.sets} set ${exercise.reps} tekrar - ${exercise.description}
+                <li><strong>Warm-up:</strong> ${plan.warmup.description} (${plan.warmup.duration})</li>
+                <li><strong>Upper Body Exercise:</strong> ${plan.main_exercises.filter(e => e.type === 'upper').map(exercise => `
+                    ${exercise.name}: ${exercise.sets} sets ${exercise.reps} reps - ${exercise.description}
                 `).join('<br>')}</li>
-                <li><strong>Bacak Egzersizi:</strong> ${plan.main_exercises.filter(e => e.type === 'lower').map(exercise => `
-                    ${exercise.name}: ${exercise.sets} set ${exercise.reps} tekrar - ${exercise.description}
+                <li><strong>Lower Body Exercise:</strong> ${plan.main_exercises.filter(e => e.type === 'lower').map(exercise => `
+                    ${exercise.name}: ${exercise.sets} sets ${exercise.reps} reps - ${exercise.description}
                 `).join('<br>')}</li>
-                <li><strong>Kardiyo:</strong> ${plan.cardio.description} (${plan.cardio.duration})</li>
-                <li><strong>Soğuma:</strong> ${plan.cooldown.description} (${plan.cooldown.duration})</li>
+                <li><strong>Cardio:</strong> ${plan.cardio.description} (${plan.cardio.duration})</li>
+                <li><strong>Cooldown:</strong> ${plan.cooldown.description} (${plan.cooldown.duration})</li>
             `;
         }
 
@@ -179,7 +188,7 @@
                     console.error('Failed to fetch exercise plan:', data.message);
                 }
             } catch (error) {
-                console.error('Error fetching exercise plan:', error);
+                console.error('Error refreshing exercise plan:', error);
             } finally {
                 exercisePlanDiv.classList.remove('loading');
             }
@@ -189,30 +198,31 @@
 </head>
 <body>
 
-    <!-- Başlık kısmı -->
+    <!-- Header Section -->
     <header>
-        <h1>Egzersiz Planınızı Görüntüleyin</h1>
+        <button class="home-button" onclick="window.location.href='/user'">Home</button>
+        <h1>View Your Exercise Plan</h1>
     </header>
 
-    <!-- Egzersiz Planı İçeriği -->
+    <!-- Exercise Plan Content -->
     <div class="exercise-plan-container">
         <div class="exercise-plan">
-            <h2>Bugün İçin Egzersiz Planı</h2>
+            <h2>Exercise Plan for Today</h2>
             <div class="loading-spinner"></div>
             <ul>
-                <li><strong>Isınma:</strong></li>
-                <li><strong>Gövde Egzersizi:</strong></li>
-                <li><strong>Bacak Egzersizi:</strong></li>
-                <li><strong>Kardiyo:</strong></li>
-                <li><strong>Soğuma:</strong></li>
+                <li><strong>Warm-up:</strong></li>
+                <li><strong>Upper Body Exercise:</strong></li>
+                <li><strong>Lower Body Exercise:</strong></li>
+                <li><strong>Cardio:</strong></li>
+                <li><strong>Cooldown:</strong></li>
             </ul>
-            <button onclick="refreshExercisePlan()">Egzersizleri Yenile</button>
+            <button onclick="refreshExercisePlan()">Refresh Exercises</button>
         </div>
     </div>
 
-    <!-- Alt bilgi kısmı -->
+    <!-- Footer Section -->
     <footer>
-        <p>&copy; 2025 Fitness Sayfası | Tüm haklar saklıdır</p>
+        <p>&copy; 2025 Fitness Page | All rights reserved</p>
     </footer>
 
 </body>

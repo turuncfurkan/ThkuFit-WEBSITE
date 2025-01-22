@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profil Bilgilerinizi Güncelleyin</title>
+    <title>Update Your Profile Information</title>
     
     <style>
-        /* Genel stil ayarları */
+        /* General styling settings */
         body {
             font-family: Arial, sans-serif;
             margin: 0;
@@ -20,13 +20,14 @@
             color: white;
             padding: 20px;
             text-align: center;
+            position: relative;
         }
 
         h1 {
             font-size: 2.5rem;
         }
 
-        /* Profil güncelleme formu */
+        /* Profile update form */
         .profile-container {
             display: flex;
             flex-direction: column;
@@ -87,6 +88,14 @@
             background-color: #3c64b5;
             color: white;
         }
+
+        /* Add home button styling */
+        .home-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+        }
     </style>
 
 <script src="/static/js/auth.js"></script>
@@ -100,12 +109,13 @@
 </head>
 <body>
 
-    <!-- Başlık kısmı -->
+    <!-- Header Section -->
     <header>
-        <h1>Profil Bilgilerinizi Güncelleyin</h1>
+        <button class="home-button" onclick="window.location.href='/user'">Home</button>
+        <h1>Update Your Profile Information</h1>
     </header>
 
-    <!-- Profil Güncelleme Formu -->
+    <!-- Profile Update Form -->
     <div class="profile-container">
 
         <div class="profile-form">
@@ -129,9 +139,9 @@
 
     </div>
 
-    <!-- Alt bilgi kısmı -->
+    <!-- Footer Section -->
     <footer>
-        <p>&copy; 2025 Fitness Sayfası | Tüm haklar saklıdır</p>
+        <p>&copy; 2025 Fitness Page | All rights reserved</p>
     </footer>
 
     <script>

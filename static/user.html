@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hoş Geldiniz - Fitness Sayfası</title>
+    <title>Welcome - Fitness Page</title>
     
     <style>
-        /* Genel stil ayarları */
+        /* General styling settings */
         body {
             font-family: Arial, sans-serif;
             margin: 0;
@@ -26,7 +26,7 @@
             font-size: 2.5rem;
         }
 
-        /* Ana içerik alanı */
+        /* Main content area */
         .main-container {
             display: flex;
             flex-direction: column;
@@ -98,9 +98,9 @@
             const user = AuthService.user.name;
             const welcomeHeader = document.querySelector('header h1');
             if (user) {
-                welcomeHeader.textContent = `Fitness Sayfasına Hoş Geldiniz, ${user}!`;
+                welcomeHeader.textContent = `Welcome to the Fitness Page, ${user}!`;
             } else {
-                welcomeHeader.textContent = 'Fitness Sayfasına Hoş Geldiniz!';
+                welcomeHeader.textContent = 'Welcome to the Fitness Page!';
             }
         });
 
@@ -113,38 +113,38 @@
 </head>
 <body>
 
-    <!-- Başlık kısmı -->
+    <!-- Header Section -->
     <header>
-        <h1>Fitness Sayfasına Hoş Geldiniz!</h1>
+        <h1>Welcome to the Fitness Page!</h1>
     </header>
 
-    <!-- Ana içerik kısmı -->
+    <!-- Main content section -->
     <div class="main-container">
 
         <div class="message-box">
-            <h2>Hedeflerinize Ulaşın!</h2>
-            <p>Şimdi adım adım sağlıklı yaşam yolculuğunuza başlamak için hazırsınız.</p>
-            <p>Hedeflerinizi belirlemek ve günlük egzersizlerinizi takip etmek için şu adımları takip edin.</p>
+            <h2>Achieve Your Goals!</h2>
+            <p>You are now ready to start your healthy lifestyle journey step by step.</p>
+            <p>Follow these steps to set your goals and track your daily workouts.</p>
         </div>
 
         <div class="button-container">
-            <button onclick="window.location.href='/profile-update'">Profil Bilgilerinizi Güncelleyin</button>
-            <button onclick="window.location.href='/goals'">Günlük Hedeflerinizi Belirleyin</button>
-            <button onclick="window.location.href='/exercise-plan'">Egzersiz Planınızı Görüntüleyin</button>
-            <button onclick="handleLogout()" class="logout-button">Çıkış Yap</button>
+            <button onclick="window.location.href='/profile-update'">Update Your Profile Information</button>
+            <button onclick="window.location.href='/goals'">Set Your Daily Goals</button>
+            <button onclick="window.location.href='/exercise-plan'">View Your Exercise Plan</button>
+            <button onclick="handleLogout()" class="logout-button">Logout</button>
         </div>
 
     </div>
 
-    <!-- Alt bilgi kısmı -->
+    <!-- Footer Section -->
     <footer>
-        <p>&copy; 2025 Fitness Sayfası | Tüm haklar saklıdır</p>
+        <p>&copy; 2025 Fitness Page | All rights reserved</p>
     </footer>
 
-    <!-- JS dosyaları -->
+    <!-- JS files -->
     <script>
-        // Kullanıcıyla etkileşim için JavaScript
-        console.log("Fitness sayfasına hoş geldiniz!");
+        // JavaScript for user interaction
+        console.log("Welcome to the Fitness page!");
     </script>
 </body>
 </html>

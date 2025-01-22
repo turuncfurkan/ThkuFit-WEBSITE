@@ -444,44 +444,44 @@ async def get_exercise_plan(request):
             prompt = """Generate a workout plan in exactly this JSON format (no additional text or explanation):
             {
                 "warmup": {
-                    "description": "5 dakika koşu",
+                    "description": "5 minute jog",
                     "duration": "5 minutes"
                 },
                 "main_exercises": [
                     {
-                        "name": "Şınav",
+                        "name": "Push-ups",
                         "sets": 3,
                         "reps": 10,
-                        "description": "Göğüs egzersizi",
+                        "description": "Chest exercise",
                         "type": "upper"
                     },
                     {
-                        "name": "Squat",
+                        "name": "Squats",
                         "sets": 3,
                         "reps": 15,
-                        "description": "Bacak egzersizi",
+                        "description": "Leg exercise",
                         "type": "lower"
                     }
                 ],
                 "cardio": {
-                    "description": "Tempolu koşu",
+                    "description": "Steady-state running",
                     "duration": "15 minutes"
                 },
                 "cooldown": {
-                    "description": "Germe",
+                    "description": "Stretching",
                     "duration": "5 minutes"
                 }
             }"""
 
             # Default plan to use if AI fails
             default_plan = {
-                "warmup": {"description": "5 dakika koşu", "duration": "5 minutes"},
+                "warmup": {"description": "5 minute jog", "duration": "5 minutes"},
                 "main_exercises": [
-                    {"name": "Şınav", "sets": 3, "reps": 10, "description": "Göğüs egzersizi", "type": "upper"},
-                    {"name": "Squat", "sets": 3, "reps": 15, "description": "Bacak egzersizi", "type": "lower"}
+                    {"name": "Push-ups", "sets": 3, "reps": 10, "description": "Chest exercise", "type": "upper"},
+                    {"name": "Squats", "sets": 3, "reps": 15, "description": "Leg exercise", "type": "lower"}
                 ],
-                "cardio": {"description": "Tempolu koşu", "duration": "15 minutes"},
-                "cooldown": {"description": "Germe", "duration": "5 minutes"}
+                "cardio": {"description": "Steady-state running", "duration": "15 minutes"},
+                "cooldown": {"description": "Stretching", "duration": "5 minutes"}
             }
 
             try:
